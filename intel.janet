@@ -18,14 +18,14 @@
                  (janet-intel/doc-comment-intention "css" "/*")]})
 
 (defn- css-decorate-colors [buf]
-  (decor/clear-layer buf "css-colors")
+  (buffer/decor-clear-layer buf "css-colors")
   (def lines (string/split "\n" (buffer/slice buf 0 (buffer/len buf))))
   (for i 0 (length lines)
     (def ln (in lines i))
     (when-let [idx (string/find "#" ln)]
       (def hex (string/slice ln idx (min (+ idx 7) (length ln))))
       (when (or (= (length hex) 4) (= (length hex) 7))
-        (decor/set-eol buf "css-colors" i (string " ■ " hex) "constant-face")))))
+        (buffer/decor-set-eol buf "css-colors" i (string " ■ " hex) "constant-face")))))
 
 (event/on "buffer-after-save"
   (fn [ev]
