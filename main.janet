@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "css" "treesitter")
-(semantic/register-provider "css" "lsp")
-
 # ── Major mode ───────────────────────────────────────────────────────────────
 # Auto-activated for .css/.scss buffers by the core extension map on
 # buffer-created.
@@ -19,3 +17,5 @@
 
 (keymap/set "ctrl-shift-c" "design-inspect-colors" :css-mode)
 (keymap/set "ctrl-shift-t" "design-inspect-tokens" :css-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))

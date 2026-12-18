@@ -11,5 +11,4 @@
    :entry "main.janet"
    :languages ["css"]
    :extensions {"css" ["css" "scss"]}
-   :lsp {"css" {:single-file true}}
    :capabilities [:process-execution :editor-access]})
